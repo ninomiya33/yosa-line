@@ -20,7 +20,13 @@ class SheetsLogger {
       }
 
       // サービスアカウントキーを環境変数から取得
-      const serviceAccountKey = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_KEY);
+      let serviceAccountKey;
+      try {
+        serviceAccountKey = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_KEY);
+      } catch (parseError) {
+        console.error('❌ GOOGLE_SERVICE_ACCOUNT_KEYのJSON形式が正しくありません');
+        return;
+      }
       
       this.auth = new google.auth.GoogleAuth({
         credentials: serviceAccountKey,
@@ -30,7 +36,7 @@ class SheetsLogger {
       this.sheets = google.sheets({ version: 'v4', auth: this.auth });
       console.log('✅ Google Sheets API認証完了');
     } catch (error) {
-      console.error('❌ Google Sheets API認証エラー:', error);
+      console.error('❌ Google Sheets API認証エラー:', error.message);
       console.log('⚠️ Google Sheets機能は無効化されます');
     }
   }
