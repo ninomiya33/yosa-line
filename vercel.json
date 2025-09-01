@@ -16,7 +16,7 @@
       "dest": "/app.js"
     },
     {
-      "src": "/api/stats",
+      "src": "/sheets-stats",
       "dest": "/app.js"
     },
     {

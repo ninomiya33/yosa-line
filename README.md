@@ -1,166 +1,193 @@
-# LINE AI診断システム
+# 🌿 温活特化AI抽出システム
 
-温活年齢テストと睡眠処方箋を提供するLINE Botシステムです。キャラクター性のある診断結果で、ユーザーの健康意識向上をサポートします。
+**AIが自由入力を解釈して専門家として返す本格版**
 
-## 🌟 特徴
+温活に関する自由記述を、AIが構造化データに変換し、専門家レベルのアドバイスを提供するLINE Botシステムです。
 
-### 温活年齢テスト
-- **5問の質問**で温活年齢を診断
-- **キャラクター判定**：ぽかぽか温泉卵🥚、冷えカメさん🐢、燃えるサウナライオン🦁
-- スコアに基づく改善提案とコース推薦
+## ✨ 主要機能
 
-### 睡眠 今夜の処方箋
-- **3問の質問**でその日の体調を診断
-- **レベル制キャラクター**：おやすみ忍者🥷、ねむりの勇者⚔️、睡眠回復戦士🛡️
-- 睡眠予報と今夜の処方箋を提供
+### **🤖 AI抽出器（OpenAI Function Calling）**
+- **自由入力解析**: 自然言語を構造化データに変換
+- **高精度抽出**: 冷え・疲労・気分・生理周期・リスクフラグを自動判定
+- **フォールバック機能**: AIが使えない場合の基本的な抽出ロジック
 
-### 共通機能
-- シェア機能付きで友達にも勧めやすい
-- 診断履歴の保存と改善状況の追跡
-- ホットペッパーからの直接予約案内
+### **💡 専門家アドバイス生成**
+- **即効ケア**: 今日すぐできる改善方法
+- **短期ケア**: 今週継続する取り組み
+- **注意サイン**: 禁忌・医療機関受診の目安
+- **よもぎ蒸し提案**: 体調に応じた最適な施術プラン
 
-## 🚀 デプロイ方法
+### **👤 パーソナライズ機能**
+- **初回オンボーディング**: 目的・通知設定・禁忌フラグの設定
+- **個別最適化**: ユーザーの目標と体調に合わせたアドバイス
+- **継続サポート**: 日々の体調変化の追跡
 
-### Vercelでのデプロイ（推奨）
+### **📊 データログ機能**
+- **Google Sheets連携**: 会話ログの自動保存
+- **統計分析**: 相談内容の分析と改善点の特定
+- **セキュリティ**: 環境変数による安全な認証
 
-1. **GitHubにプッシュ**
-   ```bash
-   git add .
-   git commit -m "Initial commit: LINE AI診断システム"
-   git push origin main
-   ```
-
-2. **Vercelでデプロイ**
-   - [Vercel](https://vercel.com)にアクセス
-   - GitHubリポジトリをインポート
-   - 環境変数を設定：
-     ```
-     LINE_CHANNEL_ACCESS_TOKEN=your_line_channel_access_token
-     LINE_CHANNEL_SECRET=your_line_channel_secret
-     NODE_ENV=production
-     ```
-
-3. **LINE Developers Consoleで設定**
-   - Webhook URL: `https://your-app.vercel.app/webhook`
-   - Webhookの利用: 有効
-
-### ローカル開発
-
-1. **依存関係のインストール**
-   ```bash
-   npm install
-   ```
-
-2. **環境変数の設定**
-   ```bash
-   cp env.example .env.local
-   # .env.localファイルを編集してLINE Botのトークンを設定
-   ```
-
-3. **サーバーの起動**
-   ```bash
-   npm run dev
-   ```
-
-4. **ngrokで外部公開（LINE Botテスト用）**
-   ```bash
-   npx ngrok http 3000
-   ```
-
-## 📁 ファイル構成
+## 🏗️ システムアーキテクチャ
 
 ```
-├── app.js                 # メインアプリケーション（Vercel用）
-├── diagnosis-logic.js     # 診断ロジッククラス
-├── package.json           # 依存関係とスクリプト
-├── vercel.json           # Vercel設定
-├── .gitignore            # Git除外設定
-├── README.md             # このファイル
-└── env.example           # 環境変数テンプレート
+LINE Bot → Webhook → AI抽出器 → アドバイス生成 → データ保存 → 返信
+    ↓
+OpenAI Function Calling (GPT-3.5-turbo)
+    ↓
+構造化データ + 専門家アドバイス
+    ↓
+Google Sheets (ログ保存)
 ```
 
-## 🔧 技術スタック
+### **データ構造**
+- **ユーザープロファイル**: 目的・通知設定・禁忌フラグ
+- **日次エントリー**: 体調・抽出データ・アドバイス・よもぎ蒸し提案
+- **リスク管理**: 発熱・妊娠・急性炎症等の禁忌チェック
+- **会話ログ**: スプレッドシートへの自動保存
 
-- **Node.js** - サーバーサイド
-- **Express.js** - Webフレームワーク
-- **LINE Bot SDK** - LINE API統合
-- **Vercel** - ホスティング・デプロイ
+## 🚀 セットアップ
 
-## 📱 使用方法
-
-1. **LINE Botを友達追加**
-2. **診断開始**：数字の「1」または「2」を入力
-3. **質問に回答**：表示される選択肢から選択
-4. **結果確認**：キャラクター判定と改善提案を確認
-5. **次のアクション**：予約、別の診断、または終了
-
-## 🌐 API エンドポイント
-
-- `GET /` - アプリケーション情報
-- `GET /health` - ヘルスチェック
-- `GET /api/stats` - 診断統計
-- `POST /webhook` - LINE Webhook
-
-## 🔒 環境変数
-
-| 変数名 | 説明 | 必須 |
-|--------|------|------|
-| `LINE_CHANNEL_ACCESS_TOKEN` | LINE Channel Access Token | ✅ |
-| `LINE_CHANNEL_SECRET` | LINE Channel Secret | ✅ |
-| `NODE_ENV` | 環境設定（production/development） | ❌ |
-
-## 📊 診断結果例
-
-### 温活年齢テスト
-```
-🥚 あなたは「ぽかぽか温泉卵タイプ」
-
-理想的な温活状態！体の芯まで温まっています
-
-🎯 温活年齢: 実年齢−5歳
-📊 スコア: 1/5点
-🏥 おすすめ: メンテナンス温活コース
-
-あなたは温活の達人！この調子で健康をキープしましょう！
+### 1. 依存関係のインストール
+```bash
+npm install
 ```
 
-### 睡眠処方箋
+### 2. 環境変数の設定
+`.env`ファイルを作成し、以下の環境変数を設定してください：
+
+```bash
+# OpenAI API設定
+OPENAI_API_KEY=your_openai_api_key_here
+
+# LINE Bot設定
+LINE_CHANNEL_ACCESS_TOKEN=your_line_channel_access_token_here
+LINE_CHANNEL_SECRET=your_line_channel_secret_here
+
+# Google Sheets設定（オプション）
+GOOGLE_SPREADSHEET_ID=your_google_spreadsheet_id_here
+GOOGLE_SERVICE_ACCOUNT_KEY={"type":"service_account","project_id":"your_project_id","private_key_id":"your_private_key_id","private_key":"-----BEGIN PRIVATE KEY-----\nyour_private_key_here\n-----END PRIVATE KEY-----\n","client_email":"your_client_email","client_id":"your_client_id","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_x509_cert_url":"your_client_x509_cert_url"}
+
+# サーバー設定
+PORT=3000
+NODE_ENV=production
 ```
-⚔️ あなたは「ねむりの勇者Lv2」！
 
-☁️ 睡眠予報: 少し改善の余地あり → 温活で晴れに変えよう！
+**⚠️ セキュリティ重要事項:**
+- `.env`ファイルは絶対にGitにコミットしないでください
+- APIキーは機密情報です。公開リポジトリにアップロードしないでください
+- 本番環境では、環境変数を適切に管理してください
 
-💊 今夜の処方箋
-30分ショート温活で巡り改善
-
-🏥 おすすめコース
-ショート温活コース (所要時間: 30分)
+### 3. ローカル開発サーバーの起動
+```bash
+npm start
 ```
 
-## 🚨 トラブルシューティング
+### 4. ngrokで外部公開（LINE Botテスト用）
+```bash
+npx ngrok http 3000
+```
 
-### よくある問題
+## 🚀 Vercelデプロイ
 
-1. **Webhook検証エラー**
-   - 環境変数が正しく設定されているか確認
-   - LINE Developers Consoleの設定を確認
+### 1. Vercel CLIのインストール
+```bash
+npm i -g vercel
+```
 
-2. **ビルドエラー**
-   - Node.js 18以上を使用
-   - 依存関係が正しくインストールされているか確認
+### 2. Vercelにログイン
+```bash
+vercel login
+```
 
-3. **診断結果が表示されない**
-   - ログを確認してエラーの詳細を把握
-   - 診断ロジッククラスの動作を確認
+### 3. プロジェクトをデプロイ
+```bash
+vercel
+```
 
-## 📞 サポート
+### 4. 環境変数の設定（Vercel Dashboard）
+Vercel Dashboardで以下の環境変数を設定してください：
 
-問題が発生した場合や、追加の機能が必要でしたら、お気軽にお声がけください。
+- `OPENAI_API_KEY`
+- `LINE_CHANNEL_ACCESS_TOKEN`
+- `LINE_CHANNEL_SECRET`
+- `GOOGLE_SPREADSHEET_ID` (オプション)
+- `GOOGLE_SERVICE_ACCOUNT_KEY` (オプション)
+
+### 5. 自動デプロイの設定
+GitHubリポジトリと連携することで、プッシュ時に自動デプロイされます。
+
+## 🔧 技術仕様
+
+### **AI抽出器（ai-extractor.js）**
+- **OpenAI Function Calling**: 構造化データ抽出の高精度化
+- **フォールバック抽出**: 基本的なキーワードベース抽出
+- **禁忌チェック**: よもぎ蒸しの安全性確保
+
+### **会話フロー管理（conversation-flow.js）**
+- **状態管理**: 6ステップの会話フロー制御
+- **テンプレート化**: 選択肢ベースの分かりやすい会話
+- **データ保存**: セッション情報の管理
+
+### **メインアプリケーション（app.js）**
+- **Webhook処理**: LINE Botからのメッセージ受信
+- **データ管理**: メモリ内ストレージ（本格版ではFirestore等）
+- **LINE Bot統合**: メッセージ返信・エラーハンドリング
+
+### **データログ（sheets-logger.js）**
+- **Google Sheets API**: 会話ログの自動保存
+- **統計機能**: 相談内容の分析
+- **エラーハンドリング**: API認証失敗時の適切な処理
+
+### **データ構造（data-structures.js）**
+- **型定義**: ユーザープロファイル・日次エントリー
+- **よもぎ蒸しロジック**: 推奨条件・分数設定・ハーブブレンド
+- **リスク管理**: 禁忌フラグ・安全基準
+
+## 📊 API エンドポイント
+
+### **ヘルスチェック**
+```bash
+GET /health
+```
+
+### **統計情報取得**
+```bash
+GET /sheets-stats
+```
+
+### **LINE Webhook**
+```bash
+POST /webhook
+```
+
+## 🔍 トラブルシューティング
+
+### **Google Sheets API認証エラー**
+- 環境変数`GOOGLE_SERVICE_ACCOUNT_KEY`が正しく設定されているか確認
+- サービスアカウントキーのJSON形式が正しいか確認
+- スプレッドシートの共有設定を確認
+
+### **LINE Bot応答なし**
+- `LINE_CHANNEL_ACCESS_TOKEN`と`LINE_CHANNEL_SECRET`を確認
+- Webhook URLが正しく設定されているか確認
+- VercelのデプロイURLが最新か確認
+
+### **OpenAI API エラー**
+- `OPENAI_API_KEY`が有効か確認
+- API使用量制限に達していないか確認
+- モデル名が正しいか確認（`gpt-3.5-turbo`）
+
+## 📈 パフォーマンス最適化
+
+- **レスポンス速度**: GPT-3.5-turbo使用で高速化
+- **エラーハンドリング**: 各APIの失敗時の適切な処理
+- **メモリ管理**: セッション情報の適切なクリーンアップ
+- **スケーラビリティ**: Vercelのサーレスアーキテクチャ
+
+## 🤝 貢献
+
+プルリクエストやイシューの報告を歓迎します！
 
 ## 📄 ライセンス
 
 MIT License
-
-## 🙏 謝辞
-
-このプロジェクトは、LINE Bot APIとVercelの技術を活用して作成されています。
